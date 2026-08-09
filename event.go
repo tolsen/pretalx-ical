@@ -77,3 +77,15 @@ func (e *Event) LatestScheduleURL() string {
 	u.RawQuery = q.Encode()
 	return u.String()
 }
+
+func (e *Event) SubmissionURL(code string) string {
+	u := *e.URL
+	u.Path = path.Join(u.Path, "talk", code) + "/"
+	u.RawQuery = ""
+	u.Fragment = ""
+	return u.String()
+}
+
+func (e *Event) UID(code string) string {
+	return code + "." + e.Slug + "@" + e.URL.Hostname()
+}

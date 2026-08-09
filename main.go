@@ -58,16 +58,18 @@ func main() {
 		os.Exit(1)
 	}
 
-	counts := make(map[string]int)
-	for _, submission := range schedule.Slots {
-		counts[submission.SubmissionType.EN]++
+	if err := publishCalendars(
+		*outputFlag,
+		event,
+		schedule,
+		upstreamModified,
+	); err != nil {
+		fmt.Fprintf(os.Stderr, "pretalx-ical: publish calendars: %v\n", err)
+		os.Exit(1)
 	}
 
-	fmt.Printf("schedule modified %s\n", upstreamModified.Format(time.RFC3339))
-	for submissionType, count := range counts {
-		fmt.Printf("%s: %d\n", submissionType, count)
-	}
-
-	// Next:
-	// generateCalendars(*outputFlag, event, schedule, upstreamModified)
+	fmt.Printf(
+		"updated calendars from schedule modified %s\n",
+		upstreamModified.Format(time.RFC3339),
+	)
 }
